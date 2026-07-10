@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vozes de Coração | Música premium para histórias de vida</title>
+    <meta
+      name="description"
+      content="Uma experiência premium para transformar memórias, amores e superações em uma música única, com formulário real, WhatsApp e pagamentos modernos."
+    />
+    <style>
+      :root {
+        --bg: #0f0a14;
+        --bg-2: #24192e;
+        --panel: rgba(250, 245, 238, 0.12);
+        --text: #fef8f1;
+        --muted: #e8d8c4;
+        --accent: #d8a76d;
+        --accent-2: #7b3f58;
+        --accent-3: #f3d9b2;
+        --border: rgba(255,255,255,0.16);
+        --success: #93e0bf;
+        --shadow: 0 24px 70px rgba(0,0,0,0.35);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text);
+        background:
+          linear-gradient(135deg, rgba(15,10,20,.96), rgba(36,25,46,.94)),
+          url("https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed; inset: 0;
+        background: linear-gradient(120deg, rgba(0,0,0,.35), rgba(0,0,0,.18));
+        pointer-events: none;
+      }
+
+      .container { width: min(1160px, calc(100% - 2rem)); margin: 0 auto; position: relative; z-index: 1; }
+      header { padding: 1.2rem 0 0; }
+      nav {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 1rem 1.2rem; border-radius: 999px; border: 1px solid var(--border);
+        background: rgba(255,255,255,0.08); backdrop-filter: blur(16px);
+        box-shadow: var(--shadow);
+      }
+      .brand { display: flex; align-items: center; gap: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+      .brand-text { display: flex; flex-direction: column; gap: 0.1rem; }
+      .brand-text .brand-name { font-size: 0.95rem; letter-spacing: 0.18em; }
+      .brand-text .brand-slogan { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-3); opacity: 0.95; }
+      .brand-mark {
+        width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2)); overflow: hidden;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+      }
+      .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .nav-links { display: flex; gap: 1rem; }
+      .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+
+      .hero {
+        display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center;
+        padding: 4rem 0 3rem;
+      }
+      .hero-content { animation: cinematicFadeUp 0.9s ease both; }
+      .hero-card { animation: cinematicFadeUp 1.1s ease both; animation-delay: 0.15s; }
+      .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.05; margin: 0 0 0.6rem; letter-spacing: 0.02em; }
+      .hero p { font-size: 1.05rem; color: var(--muted); line-height: 1.75; margin-bottom: 0.9rem; }
+      .hero-sub { display: inline-block; margin-bottom: 1rem; color: var(--accent-3); font-weight: 600; }
+      .buttons { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-block; padding: 0.95rem 1.2rem; border-radius: 999px; text-decoration: none;
+        font-weight: 700; border: none; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease;
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 14px 34px rgba(123,63,88,.35); }
+      .btn-secondary { color: var(--text); border: 1px solid var(--border); background: rgba(255,255,255,0.08); }
+      .btn-soft { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
+
+      .hero-card, .card, .panel, .plan, .testimonial, .faq-item, .brand-story-card {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 24px; backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+      }
+      .brand-hero-title {
+        display: inline-block;
+        margin-bottom: 0.85rem;
+        padding: 0.45rem 0.75rem;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(216,167,109,0.22), rgba(123,63,88,0.24));
+        border: 1px solid rgba(243,217,178,0.24);
+        color: var(--accent-3);
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+      }
+      .hero-card { padding: 1.3rem; animation: float 4s ease-in-out infinite; }
+      .hero-card h3 { margin-top: 0; }
+      .hero-card ul { color: var(--muted); padding-left: 1rem; line-height: 1.75; }
+
+      .trust-bar {
+        display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1rem;
+      }
+      .trust-pill {
+        padding: 0.55rem 0.8rem; border-radius: 999px; background: rgba(255,255,255,0.08);
+        border: 1px solid var(--border); color: var(--accent-3); font-size: 0.9rem;
+        display: inline-flex; align-items: center; gap: 0.45rem;
+      }
+      .trust-pill::before {
+        content: "✦";
+        color: var(--accent);
+        font-size: 0.8rem;
+      }
+
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0 2rem; }
+      .feature { padding: 1.1rem; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid var(--border); }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .feature h4 { margin-bottom: 0.35rem; }
+      .feature p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+      .section { padding: 1.3rem 0 2.2rem; }
+      .section-title {
+        display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      }
+      .section-title .spark {
+        width: 0.8rem; height: 0.8rem; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 0 0 6px rgba(201,142,90,0.16);
+      }
+      .section h2 { margin-bottom: 0.4rem; }
+      .section p { color: var(--muted); line-height: 1.75; }
+
+      .timeline { display: grid; gap: 1rem; margin-top: 1.3rem; }
+      .step { display: flex; gap: 1rem; align-items: start; padding: 1rem 1.1rem; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid var(--border); }
+      .step strong { display: inline-block; margin-bottom: 0.2rem; }
+      .badge { min-width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); font-weight: 700; }
+
+      .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+      .testimonial { padding: 1rem; }
+      .testimonial .quote { color: var(--muted); line-height: 1.7; margin-bottom: 0.8rem; }
+      .author { font-weight: 700; color: var(--accent-3); }
+
+      .faq-list { display: grid; gap: 0.8rem; margin-top: 1rem; }
+      .faq-item { padding: 1rem 1.1rem; }
+      .faq-question { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; }
+      .faq-answer { margin-top: 0.7rem; color: var(--muted); display: none; line-height: 1.7; }
+      .faq-item.active .faq-answer { display: block; }
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+      @media (max-width: 900px) {
+        .form-grid { grid-template-columns: 1fr; }
+      }
+
+      .tabs { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.2rem 0 1rem; }
+      .tab-btn { padding: 0.8rem 1rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); cursor: pointer; }
+      .tab-btn.active { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      .panel { display: none; padding: 1.3rem; }
+      .panel.active { display: block; }
+
+      form { display: grid; gap: 0.9rem; }
+      label { display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.95rem; }
+      input, textarea, select { width: 100%; padding: 0.85rem 0.95rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: var(--text); }
+      textarea { min-height: 120px; resize: vertical; }
+      .message { margin-top: 0.5rem; color: var(--success); display: none; }
+
+      .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .plan { padding: 1rem; }
+      .plan strong { display: block; margin-bottom: 0.4rem; }
+      .price { font-size: 1.3rem; font-weight: 700; margin: 0.35rem 0; }
+      .pill { display: inline-block; padding: 0.35rem 0.6rem; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--accent-3); font-size: 0.8rem; margin-bottom: 0.5rem; border: 1px solid rgba(243,200,146,0.24); }
+      .premium-badge {
+        display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.7rem; border-radius: 999px;
+        background: linear-gradient(135deg, rgba(201,142,90,0.22), rgba(141,77,92,0.22));
+        border: 1px solid rgba(243,200,146,0.3); color: var(--accent-3); font-size: 0.83rem; font-weight: 600;
+        margin-bottom: 0.85rem;
+      }
+      .premium-badge::before { content: "✧"; color: var(--accent); }
+      .payment-box { margin-top: 1rem; padding: 1rem; border-radius: 16px; border: 1px dashed var(--border); background: rgba(255,255,255,0.06); }
+      .payment-box h4 { margin-top: 0; }
+      .small { font-size: 0.92rem; color: var(--muted); }
+
+      footer { padding: 1.2rem 0 2rem; color: var(--muted); text-align: center; }
+
+      @keyframes float { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-6px);} }
+      @keyframes cinematicFadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      @media (max-width: 900px) {
+        .hero, .features, .testimonials, .plans { grid-template-columns: 1fr; }
+        nav { border-radius: 20px; flex-direction: column; gap: 0.8rem; }
+        .nav-links { flex-wrap: wrap; justify-content: center; }
+        .hero { padding-top: 2.3rem; }
+        .hero-card { animation: none; }
+      }
+
+      @media (max-width: 560px) {
+        .container { width: min(100% - 1rem, 1160px); }
+        .buttons, .trust-bar, .tabs { flex-direction: column; align-items: stretch; }
+        .btn { width: 100%; text-align: center; }
+        .brand { justify-content: center; }
+        .hero h1 { font-size: 1.9rem; }
+        .section { padding: 1rem 0 1.8rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <div class="brand">
+          <div class="brand-mark"><img src="logo.svg" alt="Logo Vozes de Coração" /></div>
+          <div class="brand-text">
+            <span class="brand-name">Vozes de Coração</span>
+            <span class="brand-slogan">Música para histórias que ficam</span>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#processo">Processo</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero" id="sobre">
+        <div class="hero-content">
+          <div class="brand-hero-title">Vozes de Coração</div>
+          <h1>Composições premium, sob medida — sua história, eternizada em música.</h1>
+          <div class="hero-sub">Atenção artística, produção refinada e atendimento pessoal — vagas limitadas.</div>
+          <p>
+            Transformamos memórias e momentos em composições únicas, com escuta sensível, arranjos sofisticados e entrega com cuidado artesanal.
+          </p>
+          <div class="premium-badge">Serviço sob medida • Atendimento exclusivo</div>
+          <div class="buttons">
+            <a class="btn btn-primary" href="#contato">Agendar consultoria</a>
+            <a class="btn btn-secondary" href="#processo">Ver pacotes</a>
+          </div>
+          <div class="trust-bar">
+            <span class="trust-pill">Atendimento exclusivo</span>
+            <span class="trust-pill">Pagamento seguro</span>
+            <span class="trust-pill">Entrega refinada</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="premium-badge">Experiência premium</div>
+          <h3>O que você recebe</h3>
+          <ul>
+            <li>Escuta personalizada e proposta clara de projeto</li>
+            <li>Composição original com arranjo e mixagem cuidadosos</li>
+            <li>Comunicação direta por WhatsApp até a entrega final</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="feature">
+          <h4>Experiência premium</h4>
+          <p>Uma jornada elegante e acolhedora do primeiro contato até a entrega final.</p>
+        </div>
+        <div class="feature">
+          <h4>Histórias com alma</h4>
+          <p>Capturamos a essência da sua trajetória para criar algo único e verdadeiro.</p>
+        </div>
+        <div class="feature">
+          <h4>Pagamento moderno</h4>
+          <p>PIX, cartão e parcelamento com clareza, segurança e praticidade.</p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="marca">
+        <div class="brand-story-card" style="padding: 1.3rem;">
+          <div class="premium-badge">Identidade exclusiva</div>
+          <h3 style="margin: 0 0 0.6rem;">Vozes de Coração é uma experiência íntima de criação musical para quem quer eternizar memórias.</h3>
+          <p style="margin: 0 0 0.9rem; color: var(--muted); line-height: 1.8;">
+            Nossa marca nasceu da ideia de que cada história merece ser ouvida com profundidade. Aqui, a música não é apenas um produto: é uma forma de preservar sentimentos, ciclos e momentos que atravessam a vida.
+            Trabalhamos com sensibilidade, rigor artístico e presença elegante para transformar relatos autênticos em composições que emocionam e permanecem.
+          </p>
+          <div class="trust-bar">
+            <span class="trust-pill">Elegância</span>
+            <span class="trust-pill">Sensibilidade</span>
+            <span class="trust-pill">Exclusividade</span>
+          </div>
+          <div class="editorial-signature">Vozes de Coração — música, memória e presença</div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="processo">
+        <div class="section-title"><span class="spark"></span><h2>Como nasce uma composição premium</h2></div>
+        <p>O processo é cuidadoso, profissional e feito para que você se sinta acolhido em cada etapa.</p>
+        <div class="timeline">
+          <div class="step">
+            <div class="badge">1</div>
+            <div>
+              <strong>Você compartilha a sua história</strong><br />
+              Memórias, sentimentos, valores e momentos que você quer transformar em música.
+            </div>
+          </div>
+          <div class="step">
+            <div class="badge">2</div>
+            <div>
+              <strong>Criamos a alma da obra</strong><br />
+              Definimos estilo, tom, atmosfera e emoção para que a composição reflita sua essência.
+            </div>
+          </div>
+          <div class="step">
+            <div class="badge">3</div>
+            <div>
+              <strong>Você recebe algo especial</strong><br />
+              A música é entregue com cuidado, profissionalismo e um resultado que emociona.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="depoimentos">
+        <div class="section-title"><span class="spark"></span><h2>Depoimentos</h2></div>
+        <p>O que nossos clientes dizem sobre o processo e o resultado.</p>
+        <div class="testimonials">
+          <div class="testimonial">
+            <div class="quote">“A experiência foi tão acolhedora que parecia que a música nasceu exatamente do que eu sentia.”</div>
+            <div class="author">— Marina S.</div>
+          </div>
+          <div class="testimonial">
+            <div class="quote">“Recebi uma obra linda, sensível e com um cuidado extraordinário em cada detalhe.”</div>
+            <div class="author">— Rafael P.</div>
+          </div>
+          <div class="testimonial">
+            <div class="quote">“Foi muito mais do que uma música. Foi uma forma de eternizar uma história preciosa.”</div>
+            <div class="author">— Clara T.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="faq">
+        <div class="section-title"><span class="spark"></span><h2>Perguntas frequentes</h2></div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">Como funciona o processo?<span>+</span></div>
+            <div class="faq-answer">Você nos conta sua história pelo formulário ou WhatsApp. Respondemos com uma proposta e cronograma claros; acompanhamos cada etapa até a entrega da composição final.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Quais formas de pagamento existem?<span>+</span></div>
+            <div class="faq-answer">Oferecemos PIX, cartão e opções de parcelamento. Enviamos link ou instruções de pagamento por WhatsApp após alinharmos o projeto.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Posso encomendar uma música para eventos?<span>+</span></div>
+            <div class="faq-answer">Sim. Produzimos composições para homenagens, casamentos e eventos — com opções de entrega antecipada e versões adaptadas ao formato do evento.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="contato">
+        <div class="section-title"><span class="spark"></span><h2>Entre em contato</h2></div>
+        <p>Conte-nos sobre a sua história e receba um atendimento cuidadoso, elegante e personalizado para transformar sua memória em uma composição única.</p>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="story">Enviar história</button>
+          <button class="tab-btn" data-tab="payment">Pagamento</button>
+        </div>
+
+        <div class="panel active" id="story-panel">
+          <form id="story-form" action="https://formspree.io/f/mkgrzqea" method="POST">
+            <div class="form-grid">
+              <label>
+                Nome completo
+                <input type="text" name="name" placeholder="Seu nome" required />
+              </label>
+              <label>
+                E-mail
+                <input type="email" name="email" placeholder="seu@email.com" required />
+              </label>
+              <label>
+                WhatsApp
+                <input type="tel" name="phone" placeholder="(11) 99999-9999" required />
+              </label>
+              <label>
+                Tipo de projeto
+                <select name="service">
+                  <option value="Composição especial">Composição especial</option>
+                  <option value="Homenagem">Homenagem</option>
+                  <option value="Aniversário">Aniversário</option>
+                  <option value="Casamento">Casamento</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Sua história
+              <textarea name="story" placeholder="Conte em poucas linhas o que você quer transformar em música..." required></textarea>
+            </label>
+
+            <label style="display:flex;gap:0.6rem;align-items:center;">
+              <input type="checkbox" name="consent" required />
+              <span>Autorizo o uso desta história para criação da composição e aceito o contato por WhatsApp.</span>
+            </label>
+
+            <div class="small" style="margin-top:0.25rem;">Privacidade: respeitamos sua história — não compartilhamos conteúdo sem autorização.</div>
+
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.6rem;">
+              <button class="btn btn-primary" type="submit">Enviar minha história</button>
+              <a class="btn btn-soft" href="https://wa.me/5511999999999" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+            </div>
+
+            <div class="message" id="form-message"></div>
+          </form>
+        </div>
+
+        <div class="panel" id="payment-panel">
+          <div class="plans">
+            <div class="plan">
+              <span class="pill">Ideal para começar</span>
+              <strong>História inicial</strong>
+              <div class="price">R$ 99</div>
+              <p>Escuta da sua história e primeira versão da composição.</p>
+              <button class="btn btn-soft" data-payment="pix">Pagar com PIX</button>
+            </div>
+            <div class="plan">
+              <span class="pill">Mais completo</span>
+              <strong>Composição completa</strong>
+              <div class="price">R$ 249</div>
+              <p>História, letra, arranjo e versão final refinada.</p>
+              <button class="btn btn-soft" data-payment="card">Pagar com cartão</button>
+            </div>
+            <div class="plan">
+              <span class="pill">Projeto especial</span>
+              <strong>Produção exclusiva</strong>
+              <div class="price">R$ 499</div>
+              <p>Para homenagens, eventos e projetos com maior personalização.</p>
+              <button class="btn btn-soft" data-payment="parcel">Parcelar</button>
+            </div>
+          </div>
+
+          <div class="payment-box" id="payment-details">
+            <h4>Forma de pagamento</h4>
+            <p class="small">Selecione um plano acima para ver as opções de pagamento e entrar em contato pelo WhatsApp.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div style="font-size: 0.95rem; margin-bottom: 0.45rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-3);">Vozes de Coração</div>
+        <div>Música, memória e emoção em uma experiência premium.</div>
+      </div>
+    </footer>
+
+    <script>
+      const revealItems = document.querySelectorAll('.reveal');
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.panel');
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((btn) => btn.classList.remove('active'));
+          panels.forEach((panel) => panel.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(`${tab.dataset.tab}-panel`).classList.add('active');
+        });
+      });
+
+      document.querySelectorAll('.faq-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          item.classList.toggle('active');
+        });
+      });
+
+      const form = document.getElementById('story-form');
+      const message = document.getElementById('form-message');
+      const whatsappNumber = '5511999999999';
+      const pixKey = 'vozesdecoração@pix.com';
+      const brandName = 'Vozes de Coração';
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const name = formData.get('name') || 'Cliente';
+        const email = formData.get('email') || '';
+        const phone = formData.get('phone') || '';
+        const service = formData.get('service') || 'Composição especial';
+        const story = formData.get('story') || '';
+
+        const endpoint = form.getAttribute('action');
+        const isPlaceholder = endpoint.includes('your-form-id');
+
+        if (!isPlaceholder) {
+          fetch(endpoint, { method: 'POST', body: formData, headers: {'Accept': 'application/json'} })
+            .then(() => {
+              message.textContent = `${brandName}: sua história foi enviada com sucesso. Em breve entraremos em contato.`;
+              message.style.display = 'block';
+              form.reset();
+            })
+            .catch(() => {
+              message.textContent = 'Não foi possível concluir o envio. Entre em contato pelo WhatsApp para concluir seu pedido.';
+              message.style.display = 'block';
+            });
+        } else {
+          const subject = encodeURIComponent(`Nova história recebida - ${service}`);
+          const body = encodeURIComponent(`Nome: ${name}\nE-mail: ${email}\nWhatsApp: ${phone}\nProjeto: ${service}\n\nHistória:\n${story}`);
+          const mailtoLink = `mailto:contato@vozesdecoração.com?subject=${subject}&body=${body}`;
+          const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Olá! Meu nome é ${name}. Quero compartilhar minha história para uma composição.${brandName}.\n\nE-mail: ${email}\nWhatsApp: ${phone}\nProjeto: ${service}\n\nHistória: ${story}`)}`;
+          message.textContent = 'Seu formulário está pronto para envio. A mensagem foi preparada para e-mail e WhatsApp.';
+          message.style.display = 'block';
+          window.location.href = mailtoLink;
+          setTimeout(() => window.open(whatsappLink, '_blank', 'noopener,noreferrer'), 300);
+          form.reset();
+        }
+      });
+
+      document.querySelectorAll('[data-payment]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const details = document.getElementById('payment-details');
+          const kind = button.getAttribute('data-payment');
+          if (kind === 'pix') {
+            details.innerHTML = `
+              <h4>Pagamento por PIX</h4>
+              <p class="small">Use a chave abaixo para concluir o pagamento:</p>
+              <strong>${pixKey}</strong>
+            `;
+          } else if (kind === 'card') {
+            details.innerHTML = `
+              <h4>Pagamento com cartão</h4>
+              <p class="small">Enviamos o link de pagamento após o seu contato pelo WhatsApp.</p>
+              <a class="btn btn-primary" href="https://wa.me/${whatsappNumber}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+            `;
+          } else {
+            details.innerHTML = `
+              <h4>Parcelamento</h4>
+              <p class="small">Podemos organizar um plano personalizado para o seu projeto.</p>
+              <a class="btn btn-primary" href="https://wa.me/${whatsappNumber}" target="_blank" rel="noopener">Solicitar parcelamento</a>
+            `;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
