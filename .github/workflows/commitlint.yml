@@ -1,0 +1,89 @@
+name: Validate commit messages
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  commitlint:
+    name: Commit message lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Collect commit SHAs
+        id: collect
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch origin "+refs/pull/${{ github.event.number }}/head:pr" || true
+            git log --format=%H origin/${{ github.event.pull_request.base.ref }}..pr > commits.txt || true
+          else
+            git log --format=%H ${{ github.event.before }}..${{ github.sha }} > commits.txt || true
+          fi
+          if [ ! -s commits.txt ]; then
+            git log -n 10 --format=%H > commits.txt
+          fi
+          echo "Collected commits:" && cat commits.txt
+
+      - name: Validate commit messages
+        run: |
+          regex='^(feat|fix|chore|docs|style|refactor)(\([^)]+\))?: .{1,72}$'
+          failed=0
+          while read -r sha; do
+            msg=$(git log -1 --format=%s $sha)
+            echo "Checking: $msg"
+            if ! echo "$msg" | grep -E "$regex" >/dev/null; then
+              echo "::error file=,line=0::Commit $sha has invalid message: '$msg'"
+              failed=1
+            fi
+          done < commits.txt
+          if [ $failed -eq 1 ]; then
+            echo "One or more commit messages do not follow the conventional format.";
+            echo "Expected: type(scope): short description — e.g. feat(hero): melhorar copy";
+            exit 1
+          fi
+
+  comment-on-failure:
+    name: Comment on PR if commitlint failed
+    runs-on: ubuntu-latest
+    needs: commitlint
+    if: ${{ failure() && github.event_name == 'pull_request' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Collect commit SHAs (PR)
+        run: |
+          git fetch origin "+refs/pull/${{ github.event.number }}/head:pr" || true
+          git log --format=%H origin/${{ github.event.pull_request.base.ref }}..pr > commits.txt || true
+          if [ ! -s commits.txt ]; then
+            git log -n 10 --format=%H > commits.txt
+          fi
+
+      - name: Find invalid commit messages
+        run: |
+          regex='^(feat|fix|chore|docs|style|refactor)(\([^)]+\))?: .{1,72}$'
+          echo "Invalid commits:" > invalids.txt
+          while read -r sha; do
+            msg=$(git log -1 --format=%s $sha)
+            if ! echo "$msg" | grep -E "$regex" >/dev/null; then
+              echo "$sha - $msg" >> invalids.txt
+            fi
+          done < commits.txt
+          cat invalids.txt || true
+
+      - name: Post comment to PR
+        uses: actions/github-script@v6
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const path = 'invalids.txt';
+            const body = fs.existsSync(path) ? fs.readFileSync(path,'utf8') : 'Commitlint failed but no details available.';
+            const comment = `:x: Commit message lint failed for these commits:\n\n\`\`\`\n${body}\n\`\`\`\n\nPlease update commit messages to follow the format: type(scope): short description (e.g. feat(hero): melhorar copy).`;
+            await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body: comment });
